@@ -4,6 +4,10 @@ import { ColorScheme, StartScreenPrompt, ThemeOption } from "@openai/chatkit";
 export const CHATKIT_API_URL =
   process.env.NEXT_PUBLIC_CHATKIT_API_URL ?? "http://localhost:8000/chatkit";
 
+// Backend API base URL for authentication endpoints
+export const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
 /**
  * ChatKit still expects a domain key at runtime. Use any placeholder locally,
  * but register your production domain at

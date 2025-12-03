@@ -95,8 +95,16 @@ function applyDocumentScheme(scheme: ColorScheme): void {
     return;
   }
   const root = document.documentElement;
+  
+  // Apply dark class (this is what Tailwind uses)
+  if (scheme === "dark") {
+    root.classList.add("dark");
+  } else {
+    root.classList.remove("dark");
+  }
+  
+  // Also set data attribute for CSS compatibility
   root.dataset.colorScheme = scheme;
-  root.classList.toggle("dark", scheme === "dark");
   root.style.colorScheme = scheme;
 }
 

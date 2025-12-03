@@ -12,6 +12,7 @@ import {
 } from "@/lib/config";
 import { ErrorOverlay } from "./ErrorOverlay";
 import type { ColorScheme } from "@/hooks/useColorScheme";
+import { getAuthToken } from "@/lib/auth";
 
 export type FactAction = {
   type: "save";
@@ -242,10 +243,28 @@ export function ChatKitPanel({
     }
   }, []);
 
+  // Custom fetch function that adds auth token to requests
+  const customFetch = useMemo(() => {
+    return async (input: RequestInfo | URL, init?: RequestInit) => {
+      const token = getAuthToken();
+      const headers = new Headers(init?.headers ?? {});
+      
+      if (token) {
+        headers.set("Authorization", `Bearer ${token}`);
+      }
+      
+      return fetch(input, {
+        ...init,
+        headers,
+      });
+    };
+  }, []);
+
   const chatkit = useChatKit({
     api: { 
       url: CHATKIT_API_URL, 
       domainKey: CHATKIT_API_DOMAIN_KEY,
+      fetch: customFetch,
       uploadStrategy: uploadUrl
         ? {
             type: "direct" as const,
@@ -339,7 +358,7 @@ export function ChatKitPanel({
   }
 
   return (
-    <div className="relative pb-8 flex h-[90vh] w-full rounded-2xl flex-col overflow-hidden bg-white shadow-sm transition-colors dark:bg-slate-900">
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-white transition-colors dark:bg-slate-900">
       <ChatKit
         key={widgetInstanceKey}
         control={chatkit.control}

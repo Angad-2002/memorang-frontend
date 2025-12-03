@@ -69,7 +69,7 @@ export default function App() {
   }
 
   const mainClass = clsx(
-    "flex min-h-screen flex-col transition-colors duration-300",
+    "flex h-screen flex-col overflow-hidden transition-colors duration-300",
     scheme === "dark" ? "bg-slate-950" : "bg-slate-100"
   );
 
@@ -82,13 +82,13 @@ export default function App() {
 
   return (
     <main className={mainClass}>
-      <div className="w-full flex-1 flex flex-col">
-        {/* Professional header with user info */}
+      <div className="flex h-full w-full flex-col">
+        {/* Professional header with user info - optimized for mobile */}
         <div className={headerClass}>
-          <div className="flex items-center justify-between px-6 py-4">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4">
+            <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
               <div className={clsx(
-                "w-8 h-8 rounded-full flex items-center justify-center",
+                "h-8 w-8 shrink-0 rounded-full flex items-center justify-center",
                 scheme === "dark" ? "bg-slate-100" : "bg-slate-900"
               )}>
                 <span className={clsx(
@@ -99,48 +99,49 @@ export default function App() {
                 </span>
               </div>
               {user && (
-                <div className="flex flex-col">
-                  <span className={clsx(
-                    "text-sm font-medium",
+                <div className="min-w-0 flex-1 sm:flex-initial">
+                  <div className={clsx(
+                    "truncate text-sm font-medium",
                     scheme === "dark" ? "text-slate-100" : "text-slate-900"
                   )}>
                     {user.email}
-                  </span>
-                  <span className={clsx(
-                    "text-xs",
+                  </div>
+                  <div className={clsx(
+                    "hidden text-xs sm:block",
                     scheme === "dark" ? "text-slate-400" : "text-slate-500"
                   )}>
                     Active session
-                  </span>
+                  </div>
                 </div>
               )}
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               <ThemeToggle />
               <button
                 onClick={signOut}
                 className={clsx(
-                  "inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98]",
+                  "inline-flex items-center justify-center rounded-lg px-3 py-2 text-xs font-semibold shadow-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] sm:px-4 sm:text-sm",
                   scheme === "dark"
                     ? "bg-slate-100 text-slate-900 hover:bg-slate-200 focus-visible:ring-slate-400"
                     : "bg-slate-900 text-white hover:bg-slate-800 focus-visible:ring-slate-500"
                 )}
               >
-                Sign Out
+                <span className="hidden sm:inline">Sign Out</span>
+                <span className="sm:hidden">Out</span>
               </button>
             </div>
           </div>
         </div>
 
-        {/* Main chat panel with embedded widgets */}
-        <div className="flex flex-1 min-h-0">
-          <div className="flex-1 flex">
-        <ChatKitPanel
-          theme={scheme}
-          onWidgetAction={handleWidgetAction}
-          onResponseEnd={handleResponseEnd}
-          onThemeRequest={setScheme}
-        />
+        {/* Main chat panel with embedded widgets - optimized for all screen sizes */}
+        <div className="flex flex-1 min-h-0 overflow-hidden">
+          <div className="flex w-full flex-1">
+            <ChatKitPanel
+              theme={scheme}
+              onWidgetAction={handleWidgetAction}
+              onResponseEnd={handleResponseEnd}
+              onThemeRequest={setScheme}
+            />
           </div>
         </div>
       </div>

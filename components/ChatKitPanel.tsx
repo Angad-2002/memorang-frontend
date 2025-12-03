@@ -365,7 +365,7 @@ export function ChatKitPanel({
         className={
           blockingError || isInitializingSession
             ? "pointer-events-none opacity-0"
-            : "block h-full w-full"
+            : "block h-full w-full touch-pan-y"
         }
       />
       <ErrorOverlay

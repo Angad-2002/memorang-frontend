@@ -67,12 +67,12 @@ export function AuthForm() {
   };
 
   const containerClass = clsx(
-    "flex min-h-screen items-center justify-center px-4 transition-colors duration-300",
+    "flex min-h-screen items-center justify-center px-4 py-8 transition-colors duration-300 sm:px-6",
     scheme === "dark" ? "bg-slate-950" : "bg-slate-100"
   );
 
   const cardClass = clsx(
-    "w-full max-w-md space-y-8 rounded-2xl shadow-sm p-8 transition-all duration-500",
+    "w-full max-w-md space-y-6 rounded-2xl shadow-sm p-6 transition-all duration-500 sm:space-y-8 sm:p-8",
     scheme === "dark" ? "bg-slate-900" : "bg-white",
     mounted
       ? "opacity-100 translate-y-0 scale-100"
@@ -80,13 +80,13 @@ export function AuthForm() {
   );
 
   const titleClass = clsx(
-    "text-center text-3xl font-bold transition-all duration-300",
+    "text-center text-2xl font-bold transition-all duration-300 sm:text-3xl",
     scheme === "dark" ? "text-slate-100" : "text-slate-900",
     mounted ? "opacity-100" : "opacity-0"
   );
 
   const subtitleClass = clsx(
-    "mt-2 text-center text-sm transition-all duration-300 delay-75",
+    "mt-2 text-center text-sm transition-all duration-300 delay-75 sm:text-base",
     scheme === "dark" ? "text-slate-400" : "text-slate-600",
     mounted ? "opacity-100" : "opacity-0"
   );
@@ -121,8 +121,8 @@ export function AuthForm() {
 
   return (
     <div className={containerClass}>
-      {/* Theme toggle button - top right */}
-      <div className="absolute top-6 right-6">
+      {/* Theme toggle button - top right, adjusted for mobile */}
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
         <ThemeToggle />
       </div>
 
@@ -138,7 +138,7 @@ export function AuthForm() {
           </p>
         </div>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+        <form className="mt-6 space-y-5 sm:mt-8 sm:space-y-6" onSubmit={handleSubmit}>
           <div
             className={clsx(
               "transition-all duration-300",
